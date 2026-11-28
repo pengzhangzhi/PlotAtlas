@@ -1,0 +1,189 @@
+[
+ {
+  "fn": "gap_bars",
+  "doc": "Grouped bars: methods side by side within each group (dataset/task); ours highlighted; gap to best baseline printed.",
+  "messages": [
+   "compare-superiority-gap",
+   "tradeoff-cost-advantage",
+   "attribute-decomposition"
+  ],
+  "signature": "gap_bars(d, group, value, method, ours, err, annotate_gap, higher_is_better, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.gap_bars(df, \"dataset\", \"score\", \"method\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "ranking_dots",
+  "doc": "Many entities sorted on one metric (horizontal dot plot); reads as an ordering with the top on top.",
+  "messages": [
+   "compare-ranking"
+  ],
+  "signature": "ranking_dots(d, item, value, ours, err, higher_is_better, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.ranking_dots(df, \"model\", \"accuracy\", ours=\"Ours\", err=\"ci\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "parity_curves",
+  "doc": "Curves that overlap within their bands: the cheaper method loses nothing.",
+  "messages": [
+   "compare-parity"
+  ],
+  "signature": "parity_curves(d, x, y, method, lo, hi, ours, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.parity_curves(df, \"budget\", \"score\", \"method\", lo=\"lo\", hi=\"hi\", ours=\"Ours (cheap)\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "consistency_grid",
+  "doc": "Small multiples: the same comparison repeated per facet (dataset, model, metric). Returns the figure.",
+  "messages": [
+   "compare-consistency"
+  ],
+  "signature": "consistency_grid(d, facet, group, value, method, ours, ncols, sharey)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nfig = pk.consistency_grid(df, \"metric\", \"dataset\", \"value\", \"method\", ours=\"Ours\")\nfig.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "fidelity_scatter",
+  "doc": "Estimates against ground truth with the y = x line; closeness to the diagonal is the message.",
+  "messages": [
+   "compare-fidelity-to-truth",
+   "association-agreement"
+  ],
+  "signature": "fidelity_scatter(d, truth, estimate, method, ours, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.fidelity_scatter(df, \"true value\", \"estimate\", method=\"method\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "trend_lines",
+  "doc": "y as a function of a swept x, one line per series, optional uncertainty band.",
+  "messages": [
+   "trend-monotone",
+   "trend-saturation",
+   "regime-failure-onset",
+   "regime-emergence",
+   "robustness-insensitivity"
+  ],
+  "signature": "trend_lines(d, x, y, series, lo, hi, ours, logx, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.trend_lines(df, \"noise level\", \"accuracy\", series=\"method\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "scaling_loglog",
+  "doc": "Log-log scaling with a power-law fit per series (y = a * x^b); the fitted exponent goes in the legend.",
+  "messages": [
+   "trend-scaling"
+  ],
+  "signature": "scaling_loglog(d, x, y, series, fit, extrapolate_to, ours, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.scaling_loglog(df, \"parameters\", \"loss\", series=\"family\", extrapolate_to=1e9, ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "training_curves",
+  "doc": "Metric over training steps; with a seed column, the mean is drawn with a min-max band.",
+  "messages": [
+   "trend-training-dynamics"
+  ],
+  "signature": "training_curves(d, step, value, run, seed, smooth, ours, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.training_curves(df, \"step\", \"reward\", \"run\", seed=\"seed\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "crossover",
+  "doc": "Two curves that swap order; the crossover x is computed by linear interpolation and marked.",
+  "messages": [
+   "regime-crossover"
+  ],
+  "signature": "crossover(d, x, y, series, logx, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.crossover(df, \"data size (k)\", \"accuracy\", \"method\", logx=True)\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "optimum_sweep",
+  "doc": "A one-knob sweep with an interior optimum; the best setting is marked.",
+  "messages": [
+   "regime-optimum"
+  ],
+  "signature": "optimum_sweep(d, x, y, lo, hi, higher_is_better, logx, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.optimum_sweep(df, \"temperature\", \"score\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "pareto",
+  "doc": "Cost-quality plane: every method a point, the Pareto frontier drawn, an arrow toward the good corner.",
+  "messages": [
+   "tradeoff-pareto"
+  ],
+  "signature": "pareto(d, x, y, method, ours, logx, lower_x_is_better, higher_y_is_better, label_points, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.pareto(df, \"latency (ms)\", \"accuracy\", \"method\", ours=\"Ours\", logx=True)\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "budget_curve",
+  "doc": "Quality as a function of a swept budget (steps, tokens, latency), one curve per method.",
+  "messages": [
+   "tradeoff-budget-curve"
+  ],
+  "signature": "budget_curve(d, budget, quality, method, ours, logx, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.budget_curve(df, \"sampling steps\", \"quality\", \"method\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "ablation_delta",
+  "doc": "Each variant's change relative to the full model, as horizontal bars sorted by damage. Differences, not raw scores.",
+  "messages": [
+   "attribute-ablation"
+  ],
+  "signature": "ablation_delta(d, variant, value, full, higher_is_better, err, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.ablation_delta(df, \"variant\", \"score\", full=\"Full\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "dose_response",
+  "doc": "Effect of an intervention at graded strength, against a random or matched control drawn in grey.",
+  "messages": [
+   "attribute-intervention"
+  ],
+  "signature": "dose_response(d, strength, effect, condition, ours, control_name, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.dose_response(df, \"strength\", \"effect\", \"condition\", control_name=\"Random subspace\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "sensitivity_heatmap",
+  "doc": "Two knobs on the axes, the metric as color with values printed; a flat map means robust, a peak means tune.",
+  "messages": [
+   "robustness-sensitivity"
+  ],
+  "signature": "sensitivity_heatmap(d, x, y, value, fmt, cmap, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.sensitivity_heatmap(df, \"learning rate\", \"batch size\", \"accuracy\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "transfer_matrix",
+  "doc": "Train-on rows by test-on columns; the diagonal is in-distribution, off-diagonal is the generalization gap.",
+  "messages": [
+   "robustness-generalization-gap"
+  ],
+  "signature": "transfer_matrix(d, source, target, value, fmt, cmap, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.transfer_matrix(df, \"train\", \"test\", \"accuracy\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "seed_spread",
+  "doc": "Every run as a dot, the mean as a bar: the spread across seeds or prompts is the message.",
+  "messages": [
+   "robustness-variance"
+  ],
+  "signature": "seed_spread(d, method, value, ours, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.seed_spread(df, \"method\", \"score\", ours=\"Ours\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "distribution_overlay",
+  "doc": "Overlaid histograms (step outlines) per group, so shifts and tails are visible.",
+  "messages": [
+   "characterize-distribution"
+  ],
+  "signature": "distribution_overlay(d, value, group, bins, density, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.distribution_overlay(df, \"confidence\", \"group\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "correlation_scatter",
+  "doc": "Two measures per item with a least-squares line and Pearson/Spearman r in the corner.",
+  "messages": [
+   "association-correlation"
+  ],
+  "signature": "correlation_scatter(d, x, y, label, logx, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.correlation_scatter(df, \"proxy score\", \"human rating\")\nax.figure.savefig(\"figure.pdf\")"
+ },
+ {
+  "fn": "theory_overlay",
+  "doc": "Measured points (with error bars) on top of a predicted curve: theory(xs) -> ys is a Python function.",
+  "messages": [
+   "theory-prediction-match"
+  ],
+  "signature": "theory_overlay(d, x, y, theory, err, logx, logy, theory_label, ax)",
+  "example": "import plotkit as pk\npk.style()\n# df: a table (pandas DataFrame or dict of lists) with the columns named below\nax = pk.theory_overlay(df, \"n\", \"error\", theory=lambda v: 2 / np.sqrt(v), err=\"se\", logx=True, logy=True, theory_label=\"bound 2/√n\")\nax.figure.savefig(\"figure.pdf\")"
+ }
+]

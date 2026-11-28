@@ -1,0 +1,4 @@
+{"site": "https://pengzhangzhi.github.io/PlotAtlas", "unit_plural": "plot panels",
+ "facets": ["message", "family", "modifier", "chart", "devices", "venue"],
+ "search_fields": ["title", "takeaway", "pattern_name", "spec", "x", "y", "encoding", "data"],
+ "line": "{id} | {venue} | {message} | {chart} | {pattern_name}{noimg}\n    shows: {takeaway}\n    x: {x} | y: {y} | template: plotkit.{plotkit}"}

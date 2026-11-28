@@ -1,0 +1,16 @@
+# PlotAtlas
+
+> How accepted ICLR, ICML and NeurIPS 2026 papers plot their results: {N} plot panels, each with its message (what
+> the reader should conclude), chart form, devices, axes, encodings, data requirements, a domain-free spec and a
+> critique, plus editable matplotlib templates (plotkit). Use it to design and code a results figure.
+
+Repo (preferred; SKILL.md, search scripts and plotkit/plotkit.py): https://github.com/pengzhangzhi/PlotAtlas
+Index (all panels, JSON array): https://pengzhangzhi.github.io/PlotAtlas/index.json
+One paper's plots: https://pengzhangzhi.github.io/PlotAtlas/p/<paper id>.json
+Templates: https://pengzhangzhi.github.io/PlotAtlas/patterns.json
+Images (openly licensed papers only): https://huggingface.co/datasets/fredzzp/atlas-figures/resolve/main/figs/<paper id>/fig<n>.png
+
+## Workflow
+1. Read the user's results; write the one sentence the plot must make the reader conclude; pick a message label.
+2. Filter index.json by "message"; look at 3-5 examples and their specs.
+3. Start from the plotkit function in the entry's "plotkit" field; adapt it to the user's data; render and check.
