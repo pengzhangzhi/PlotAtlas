@@ -1,0 +1,31 @@
+sampler,steps,seed,gen_ppl
+MDLM,16,0,72.0
+ReMask (ours),16,0,45.8
+MDLM,16,1,71.1
+ReMask (ours),16,1,44.4
+MDLM,16,2,70.1
+ReMask (ours),16,2,44.9
+MDLM,32,0,54.4
+ReMask (ours),32,0,32.6
+MDLM,32,1,55.4
+ReMask (ours),32,1,33.6
+MDLM,32,2,55.6
+ReMask (ours),32,2,33.0
+MDLM,64,0,42.1
+ReMask (ours),64,0,27.8
+MDLM,64,1,40.9
+ReMask (ours),64,1,28.1
+MDLM,64,2,42.4
+ReMask (ours),64,2,29.2
+MDLM,128,0,35.2
+ReMask (ours),128,0,25.8
+MDLM,128,1,36.0
+ReMask (ours),128,1,26.0
+MDLM,128,2,35.7
+ReMask (ours),128,2,25.7
+MDLM,256,0,31.4
+ReMask (ours),256,0,25.7
+MDLM,256,1,31.8
+ReMask (ours),256,1,25.2
+MDLM,256,2,30.3
+ReMask (ours),256,2,25.4

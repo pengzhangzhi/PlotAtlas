@@ -1,0 +1,6 @@
+I have experimental results and need a figure for my paper.
+My results and what they should show: results.csv (generative perplexity of MDLM vs ReMask over sampling steps, 3 seeds); the plot should show ReMask reaches the same quality with far fewer steps. Context: draft.md
+
+Use PlotAtlas: clone https://github.com/pengzhangzhi/PlotAtlas and follow its SKILL.md.
+Show me how accepted papers plotted the same kind of message, recommend a design, then write editable
+matplotlib code that plots my actual data, render it, and check it.

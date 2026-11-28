@@ -37,7 +37,17 @@ The agent then:
 3. **Recommends a design**: chart, encodings, and the devices that carry the message.
 4. **Writes matplotlib code** from a template, plots your actual data, renders it, checks it and fixes it.
 
-<!-- EXAMPLE -->
+## Example: from a results file to a figure
+
+A recorded Claude Code run. The draft is a made-up test paper (the same one used in the [Fig1 Atlas example](https://github.com/pengzhangzhi/Fig1-Atlas#example-a-draft-becomes-a-figure-in-two-messages)), so its numbers are not real results.
+
+**You give it** [a results table](examples/remask/results.csv) (perplexity by sampling steps, 3 seeds, made up) and the point to make: ReMask reaches the same quality with far fewer steps.
+
+**You get back** in about two minutes [the script](examples/remask/plot_steps.py), the figure as PDF and PNG, and [the reasoning](examples/remask/answer-1.md): three accepted papers that plotted the same message, the design chosen and why, and the checks it ran on the render.
+
+<p align="center"><img src="examples/remask/fig_steps.png" width="460" alt="Generative perplexity against sampling steps for MDLM and ReMask, mean and std over 3 seeds; a dashed line at MDLM's 256-step value shows ReMask reaches it at 64 steps, 4x fewer"></p>
+
+The agent also noticed that the draft's abstract quoted single-seed numbers and suggested the 3-seed means instead.
 
 ## What a plot can say
 
